@@ -23,6 +23,13 @@
   when: selenium_install_firefox
   tags: [configuration, selenium, selenium-firefox]
 
+- name: Install GPG for Chrome apt key (if configured, Debian)
+  apt:
+    name: gpg
+    state: present
+  when: ansible_os_family == 'Debian' and selenium_install_chrome
+  tags: [configuration, selenium, selenium-chrome]
+
 - name: Add Chrome key (if configured, Debian)
   apt_key:
     url: "https://dl-ssl.google.com/linux/linux_signing_key.pub"
